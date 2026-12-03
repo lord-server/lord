@@ -43,7 +43,6 @@ function lottmobs.register_dwarf(n, hpmin, hpmax, textures, wv, rv, damg, arm, d
 			death   = "default_death",
 			attack  = "default_punch2",
 		},
-		attacks_monsters     = true,
 		on_rightclick        = function(self, clicker)
 			lottmobs.guard(self, clicker, "default:goldblock")
 		end,
@@ -271,7 +270,6 @@ legacy_mobs:register_mob(":lord_mobs:dwarf_king", {
 		death   = "default_death",
 		attack  = "default_punch2",
 	},
-	attacks_monsters     = true,
 	peaceful             = true,
 	group_attack         = true,
 	step                 = 1,

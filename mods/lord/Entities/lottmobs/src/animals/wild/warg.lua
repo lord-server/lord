@@ -76,7 +76,6 @@ legacy_mobs:register_mob("lottmobs:warg", {
 		end
 	end,
 	jump                 = true,
-	attacks_monsters     = true,
 	peaceful             = true,
 	group_attack         = true,
 	step                 = 1,

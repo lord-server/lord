@@ -53,7 +53,6 @@ local common_trader_definition = {
 		{ name = "lord_money:gold_coin",    chance = 9,  min = 1, max = 3, },
 		{ name = "lord_money:diamond_coin", chance = 50, min = 1, max = 1, },
 	},
-	attacks_monsters     = true, -- except hobbits
 	group_attack         = true, -- except hobbits
 	sounds       = { -- except hobbits (nil)
 		war_cry = "mobs_die_yell",

@@ -42,7 +42,6 @@ function lottmobs.register_elf(n, hpmin, hpmax, textures, wv, rv, damg, arm, dro
 			death   = "default_death",
 			attack  = "mobs_slash_attack",
 		},
-		attacks_monsters     = true,
 		on_rightclick        = function(self, clicker)
 			lottmobs.guard(self, clicker, "default:goldblock")
 		end,
@@ -104,7 +103,6 @@ function lottmobs.register_elf_archer(n, hpmin, hpmax, textures, wv, rv, damg, a
 			death   = "default_death",
 			attack  = "mobs_slash_attack",
 		},
-		attacks_monsters     = true,
 		on_rightclick        = function(self, clicker)
 			lottmobs.guard(self, clicker, "default:goldblock")
 		end,

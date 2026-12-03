@@ -59,7 +59,6 @@ legacy_mobs:register_mob("lottmobs:hobbit", {
 	jump = true,
 	step=1,
 	--passive = true,
-	attacks_monsters = true,
 	group_attack = true,
 	sounds = {
 		war_cry = "mobs_die_yell",

@@ -61,7 +61,6 @@ legacy_mobs:register_mob("lottmobs:rohan_guard", {
 	on_rightclick = function(self, clicker)
 		lottmobs.guard(self, clicker, "default:goldblock")
 	end,
-	attacks_monsters = true,
 	peaceful = true,
 	group_attack = true,
 	step = 1,
@@ -134,7 +133,6 @@ legacy_mobs:register_mob("lottmobs:gondor_guard", {
 	on_rightclick = function(self, clicker)
 		lottmobs.guard(self, clicker, "default:goldblock")
 	end,
-	attacks_monsters = true,
 	peaceful = true,
 	group_attack = true,
 	step = 1,
@@ -202,7 +200,6 @@ legacy_mobs:register_mob("lottmobs:ithilien_ranger", {
 	on_rightclick = function(self, clicker)
 		lottmobs.guard(self, clicker, "default:goldblock")
 	end,
-	attacks_monsters = true,
 	peaceful = true,
 	group_attack = true,
 	step = 1,

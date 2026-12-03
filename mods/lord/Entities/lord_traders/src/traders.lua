@@ -77,7 +77,6 @@ trader.register(":lottmobs:hobbit_trader", {
 	armor            = 300,
 	lava_damage      = 5,
 	follow           = nil,
-	attacks_monsters = false,
 	group_attack     = false,
 	passive          = true,
 	sounds           = nil,

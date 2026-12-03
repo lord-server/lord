@@ -56,7 +56,6 @@ legacy_mobs:register_mob("lottmobs:ent", {
 		death = "mobs_yeti_death",
 		attack = "default_punch2",
 	},
-	attacks_monsters = true,
 	peaceful = true,
 	group_attack = true,
 	step = 1,
