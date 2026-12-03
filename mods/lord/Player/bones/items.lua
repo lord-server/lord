@@ -35,6 +35,8 @@ if core.settings:get_bool('toggle_dungeons', false) then
 		paramtype         = 'light',
 		paramtype2        = 'facedir',
 		is_ground_content = false,
+		walkable          = false,
+		buildable_to      = true,
 		drawtype          = 'nodebox',
 		tiles             = { 'bones_bone.png' },
 		groups            = { dig_immediate = 2 },
