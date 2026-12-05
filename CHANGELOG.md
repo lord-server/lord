@@ -1,5 +1,12 @@
 # Change Log
 
+## [2026.10.p1](https://github.com/lord-server/lord/releases/tag/2026.10.p1)
+ - CI: Merge to `dev`: push with `lord-ci[bot]` GitHub App token. LG-2281.
+ - Fix mod dependency for `buildings`. Found on Luanti 5.17+
+ - Clans: temporary turn off clan chest raids. LG-2287.
+ - Mobs: reduce meet chance of Nazgul & Dwarf King. LG-2288.
+ - Bones:bone. Fix placing: buildable_to, no bone on bone; hide nodes from creative; add sounds. LG-2283.
+
 ## [2026.10](https://github.com/lord-server/lord/releases/tag/2026.10)
  - Item Rank: item names are now colored by rank (Common, Advanced, Rare, Epic, Legendary, Mythical) — you can see at once how valuable an item is. LG-2113, LG-2184.
    - Armor. LG-2114
