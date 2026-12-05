@@ -686,17 +686,23 @@ lottmobs.register_horse("lottmobs:warg_mount", {
 	hp            = 40,
 	dps           = 8,
 	aggressive    = true,
-	mesh          = "warg_mount.b3d",
+	mesh          = "warg_mount.glb",
 	textures      = { "lottmobs_warg.png" },
-	-- Clips in `warg_mount.b3d` are the same as in `warg.b3d` (see `warg.lua`); "walk" of mount is the "run" clip.
-	animation     = {
-		speed_normal = 25,
-		stand_start  = 135,
-		stand_end    = 280,
-		walk_start   = 84,
-		walk_end     = 131,
-		punch_start  = 398,
-		punch_end    = 421,
+	-- Clips in `warg_mount.glb` are the same as in `warg.glb` (see `warg.lua`); "walk" of mount is the "run" clip.
+	animation            = {
+		speed_normal = 10, -- stand (slow, calm idle)
+		-- walk:
+		walk_start   = 1,
+		walk_end     = 18,
+		walk_speed   = 22.0,
+		-- stand (idle):
+		stand_start  = 19,
+		stand_end    = 39,
+		stand_speed  = 18.0,
+		-- attack:
+		punch_start  = 40,
+		punch_end    = 65,
+		punch_speed  = 30.0,
 	},
 	max_speed     = 7,
 	forward_boost = 2.33,

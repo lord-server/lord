@@ -13,7 +13,7 @@ legacy_mobs:register_mob("lottmobs:warg", {
 		{ "lottmobs_warg.png" },
 	},
 	visual               = "mesh",
-	mesh                 = "warg.b3d",
+	mesh                 = "warg.glb",
 	makes_footstep_sound = true,
 	walk_velocity        = 1,
 	run_velocity         = 3,
@@ -30,7 +30,7 @@ legacy_mobs:register_mob("lottmobs:warg", {
 	light_damage         = 0,
 	damage               = 8,
 	attack_type          = "dogfight", --Rather suitable name!
-	-- Clips in `warg.b3d` (frames 1..421):
+	-- Clips in `warg.glb` (frames 1..65):
 	--    1.. 36 - rest pose (T-pose, between clips)
 	--   40.. 78 - walk
 	--   84..131 - run
@@ -41,21 +41,21 @@ legacy_mobs:register_mob("lottmobs:warg", {
 	animation            = {
 		speed_normal = 10, -- stand (slow, calm idle)
 		-- walk:
-		walk_start   = 40,
-		walk_end     = 78,
-		walk_speed   = 20,
+		walk_start   = 1,
+		walk_end     = 18,
+		walk_speed   = 18.0,
 		-- run:
-		run_start    = 84,
-		run_end      = 131,
-		run_speed    = 90,
+		run_start    = 1,
+		run_end      = 18,
+		run_speed    = 22.0,
 		-- stand (idle):
-		stand_start  = 135,
-		stand_end    = 280,
-		stand_speed  = 10,
+		stand_start  = 19,
+		stand_end    = 39,
+		stand_speed  = 18.0,
 		-- attack:
-		punch_start  = 398,
-		punch_end    = 421,
-		punch_speed  = 40,
+		punch_start  = 40,
+		punch_end    = 65,
+		punch_speed  = 30.0,
 	},
 	on_rightclick        = function(self, clicker)
 		local item = clicker:get_wielded_item()
