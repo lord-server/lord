@@ -20,4 +20,5 @@ jobs:
     secrets: inherit
 
   merge-to-dev:
-    uses: ./.github/workflows/job.merge.yml
+    uses:    ./.github/workflows/job.merge.yml
+    secrets: inherit
