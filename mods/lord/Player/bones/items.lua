@@ -10,10 +10,20 @@ core.register_craftitem('bones:bonedust', {
 core.register_craftitem('bones:bone', {
 	description     = S('Bone'),
 	inventory_image = 'bones_bone_inv.png',
-})
+	on_place        = function(itemstack, placer, pointed_thing)
+		if pointed_thing.type ~= 'node' then
+			return itemstack
+		end
+		-- bone nodes are `buildable_to`, so don't let one bone replace another
+		local under       = core.get_node(pointed_thing.under).name
+		local under_def   = core.registered_nodes[under]
+		local target_name = (under_def and under_def.buildable_to)
+			and under
+			or  core.get_node(pointed_thing.above).name
+		if target_name == 'bones:bone_1' or target_name == 'bones:bone_2' then
+			return itemstack
+		end
 
-core.override_item('bones:bone', {
-	on_place = function(itemstack, placer, pointed_thing)
 		local stack  = ItemStack('bones:bone_' .. math.random(1, 2))
 		local placed = core.item_place(stack, placer, pointed_thing, math.random(0, 3))
 
@@ -25,16 +35,24 @@ core.override_item('bones:bone', {
 
 local px = 1 / 16
 local common_definition = {
-	description       = S('Bone'),
-	inventory_image   = 'bones_bone_inv.png',
-	wield_image       = 'bones_bone_inv.png',
-	paramtype         = 'light',
-	paramtype2        = 'facedir',
-	is_ground_content = false,
-	drawtype          = 'nodebox',
-	tiles             = { 'bones_bone.png' },
-	groups            = { dig_immediate = 2 },
-	drop              = 'bones:bone',
+	description         = S('Bone'),
+	inventory_image     = 'bones_bone_inv.png',
+	wield_image         = 'bones_bone_inv.png',
+	paramtype           = 'light',
+	paramtype2          = 'facedir',
+	sunlight_propagates = true,
+	is_ground_content   = false,
+	buildable_to        = true,
+	drawtype            = 'nodebox',
+	tiles               = { 'bones_bone.png' },
+	groups              = { dig_immediate = 2, not_in_creative_inventory = 1 },
+	drop                = 'bones:bone',
+	sounds              = {
+		footstep = { name = 'walk_on_bones', gain = 0.25 },
+		dug      = { name = 'walk_on_bones', gain = 0.25 },
+		dig      = { name = 'walk_on_bones', gain = 0.25 },
+		place    = { name = 'walk_on_bones', gain = 0.25 },
+	},
 }
 
 --- Registers bone node variant with given nodebox.
