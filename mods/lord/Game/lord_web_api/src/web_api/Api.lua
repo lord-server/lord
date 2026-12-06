@@ -3,12 +3,12 @@ local Clans   = require("web_api.api.Clans")
 local Shops   = require("web_api.api.Shops")
 
 
---- @class web_api
+--- @class web_api.Api
 local Api = {
 	--- @type web_api.api.Players
-	players = nil,
+	players = nil, --- @diagnostic disable-line: assign-type-mismatch
 	--- @type web_api.api.Clans
-	clans   = nil,
+	clans   = nil, --- @diagnostic disable-line: assign-type-mismatch
 }
 
 --- @param client http.Client
