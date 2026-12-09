@@ -686,23 +686,17 @@ lottmobs.register_horse("lottmobs:warg_mount", {
 	hp            = 40,
 	dps           = 8,
 	aggressive    = true,
-	mesh          = "warg.gltf",
-	--model from https://github.com/lord-server/3d-scenes/commit/fec175c60d36a865735435dc8796d15482a7fd1b
+	mesh          = "warg_mount.gltf",
 	textures      = { "lottmobs_warg.png" },
-	animation            = {
-		speed_normal = 10, -- stand (slow, calm idle)
-		-- walk:
-		walk_start   = 1,
-		walk_end     = 18,
-		walk_speed   = 22.0,
-		-- stand (idle):
-		stand_start  = 19,
-		stand_end    = 39,
-		stand_speed  = 18.0,
-		-- attack:
-		punch_start  = 40,
-		punch_end    = 65,
-		punch_speed  = 30.0,
+	-- Clips in `warg_mount.gltf` are the same as in `warg.gltf` (see `warg.lua`), but rotated 90 degrees
+	animation     = {
+		speed_normal = 25,
+		stand_start  = 135,
+		stand_end    = 280,
+		walk_start   = 84,
+		walk_end     = 131,
+		punch_start  = 398,
+		punch_end    = 421,
 	},
 	max_speed     = 7,
 	forward_boost = 2.33,
