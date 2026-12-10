@@ -686,9 +686,10 @@ lottmobs.register_horse("lottmobs:warg_mount", {
 	hp            = 40,
 	dps           = 8,
 	aggressive    = true,
-	mesh          = "warg.gltf",
+	mesh          = "warg_mount.gltf",
 	--model from https://github.com/lord-server/3d-scenes/commit/fec175c60d36a865735435dc8796d15482a7fd1b
 	textures      = { "lottmobs_warg.png" },
+	-- Clips in `warg_mount.gltf` are the same as in `warg.gltf` (see `warg.lua`), but rotated 90 degrees
 	animation            = {
 		speed_normal = 10, -- stand (slow, calm idle)
 		-- walk:
