@@ -13,7 +13,7 @@ legacy_mobs:register_mob("lottmobs:warg", {
 		{ "lottmobs_warg.png" },
 	},
 	visual               = "mesh",
-	mesh                 = "warg.gltf",
+	mesh                 = "warg.gltf",-- TODO: remove old .b3d files in next release
 	--model from https://github.com/lord-server/3d-scenes/commit/fec175c60d36a865735435dc8796d15482a7fd1b
 	makes_footstep_sound = true,
 	walk_velocity        = 1,

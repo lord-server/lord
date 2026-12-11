@@ -686,7 +686,7 @@ lottmobs.register_horse("lottmobs:warg_mount", {
 	hp            = 40,
 	dps           = 8,
 	aggressive    = true,
-	mesh          = "warg_mount.gltf",
+	mesh          = "warg_mount.gltf",-- TODO: remove old .b3d files in next release
 	--model from https://github.com/lord-server/3d-scenes/commit/fec175c60d36a865735435dc8796d15482a7fd1b
 	textures      = { "lottmobs_warg.png" },
 	-- Clips in `warg_mount.gltf` are the same as in `warg.gltf` (see `warg.lua`), but rotated 90 degrees
