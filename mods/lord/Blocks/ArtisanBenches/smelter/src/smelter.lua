@@ -24,6 +24,7 @@ local function register_nodes()
 						tiles = {
 							'lord_smelter_' .. level .. '_inactive.png',
 							'lord_smelter_' .. level .. '_front_inactive_flame.png',
+							'lord_smelter_' .. level .. '_wall_inactive_flame.png',
 						},
 					}),
 				},
@@ -38,7 +39,17 @@ local function register_nodes()
 								aspect_h = 16,
 								length   = 2.0,
 							},
-						}, },
+						},
+						{
+							name = 'lord_smelter_' .. level .. '_wall_active_flame.png',
+							animation = {
+								type     = 'vertical_frames',
+								aspect_w = 16,
+								aspect_h = 16,
+								length   = 2.0,
+							},
+						},
+						},
 						light_source = 3,
 						drop         = 'lord_smelter:smelter_' .. level,
 						groups       = { not_in_creative_inventory = 1 },
