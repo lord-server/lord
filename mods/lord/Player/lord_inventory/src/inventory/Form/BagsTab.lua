@@ -118,5 +118,31 @@ core.register_on_joinplayer(function(joined_player, last_login)
 	end
 end)
 
+--- Forbids putting a bag into the contents of an empty bag slot.
+--- The bag is picked up from its slot, which leaves the slot empty while its contents are still shown;
+--- putting that bag back into its own contents loses it.
+core.register_allow_player_inventory_action(function(_, action, inventory, inventory_info)
+	local to_list, stack
+	if action == 'put' then
+		to_list, stack = inventory_info.listname, inventory_info.stack
+	elseif action == 'move' then
+		to_list = inventory_info.to_list
+		stack   = inventory:get_stack(inventory_info.from_list, inventory_info.from_index)
+	else
+		return nil
+	end
+
+	local bag_index = to_list:match('^bag(%d)contents$')
+	if bag_index == nil or stack:is_empty() or stack:get_definition().groups.bagslots == nil then
+		return nil
+	end
+
+	if inventory:get_stack('bag' .. bag_index, 1):is_empty() then
+		return 0
+	end
+
+	return nil
+end)
+
 
 return BagsTab
