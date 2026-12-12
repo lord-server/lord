@@ -12,19 +12,19 @@ local BattleForm = {
 	--- @type string
 	NAME            = 'holding_points:battle',
 	--- @type Position2d initialized in `self:instantiate()`
-	size            = {},
+	size            = {},  --- @diagnostic disable-line: missing-fields
 	--- @type holding_points.Battle
-	battle          = nil,
+	battle          = nil, --- @diagnostic disable-line: assign-type-mismatch
 	--- @type holding_points.node.Form "parent" form. The form from which was opened this form.
-	form            = nil,
+	form            = nil, --- @diagnostic disable-line: assign-type-mismatch
 	--- @type number
-	schedules_row_h = nil,
+	schedules_row_h = nil, --- @diagnostic disable-line: assign-type-mismatch
 	--- @type string temporary saved entered by user `name` of Battle
-	typed_name      = nil,
+	typed_name      = nil, --- @diagnostic disable-line: assign-type-mismatch
 	--- @type string temporary saved entered by user `title` of Battle
-	typed_title     = nil,
+	typed_title     = nil, --- @diagnostic disable-line: assign-type-mismatch
 	--- @type string temporary saved entered by user `duration` of Battle
-	typed_duration  = nil,
+	typed_duration  = nil, --- @diagnostic disable-line: assign-type-mismatch
 }
 BattleForm = base_classes.Form:personal():extended(BattleForm)
 
