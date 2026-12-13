@@ -10,7 +10,7 @@ local statspawn = (core.setting_get_pos("static_spawnpoint") or {x = 0, y = 2, z
 
 protector = {}
 protector.mod = "redo"
-protector.radius = (tonumber(core.settings:get("protector_radius")) or 5)
+protector.radius = math.floor(tonumber(core.settings:get("protector_radius")) or 5)
 protector.pvp = core.settings:get_bool("protector_pvp")
 protector.spawn = (tonumber(core.settings:get("protector_pvp_spawn")) or 0)
 protector.damage = (tonumber(core.settings:get("protector_damage")) or 1)
@@ -180,8 +180,20 @@ local function is_dig_always_allowed(pos, digger, infolevel)
 	return is_corpse_owner(pos, digger)
 end
 
--- @return boolean  result   whether digger is allowed to dig in the protector area
--- @return nil      result   there are no protectors nearby
+--- Checks if the digger is allowed to dig in the protector area.
+---
+--- @param  r         integer     radius of the area to check
+--- @param  pos       MapPosition position of the node to dig
+--- @param  digger    string      player name of the digger
+--- @param  onlyowner boolean     if `true`, only the owner can dig, members are not allowed
+--- @param  infolevel integer     `0` for no info:
+---   * 1 for "This area is owned by <owner> !" if you can't dig,
+---   * 2 for "This area is owned by <owner>." and
+---   * 3 for checking protector overlaps
+---
+--- @return
+--- | boolean whether digger is allowed to dig in the protector area
+--- | nil     there are no protectors nearby
 protector.can_dig = function(r, pos, digger, onlyowner, infolevel)
 	if not digger then return false end
 	if not core.get_player_by_name(digger) then return false end
@@ -213,7 +225,7 @@ protector.can_dig = function(r, pos, digger, onlyowner, infolevel)
 		end
 
 		if infolevel == 2 then
-			send_area_info(digger, owner, positions[1], members)
+			send_area_info(digger, owner, positions[1]--[[@as MapVector we inside `for`, so `1` is present]], members)
 			break
 		end
 	end

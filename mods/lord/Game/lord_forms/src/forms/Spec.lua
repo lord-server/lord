@@ -225,7 +225,7 @@ end
 --- @param height number
 --- @param name   string
 --- @param title  string
---- @param url    string
+--- @param url?   string
 --- @param exit?  boolean
 --- @return string
 function Spec.button(x, y, width, height, name, title, url, exit)
@@ -246,7 +246,7 @@ end
 --- @param y     number
 --- @param name  string
 --- @param title string
---- @param url   string
+--- @param url?  string
 --- @param exit? boolean
 --- @return string
 function Spec.icon_button(x, y, name, icon, title, url, exit)

@@ -122,7 +122,7 @@ function lottmobs.register_horse(name, craftitem, horse)
 				return itemstack, nil
 			end
 
-			local pos_below  = vector.add(pointed_thing.above, vector.new(0, -1, 0))
+			local pos_below  = vector.add(pointed_thing.above, vector.new(0, -1, 0)) --[[@as MapPosition]]
 			local node_below = core.get_node_or_nil(pos_below)
 			local node_under_def = node_below and core.registered_nodes[node_below.name]
 			local walkable = node_under_def and (node_under_def.walkable == nil or node_under_def.walkable == true)

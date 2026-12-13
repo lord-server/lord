@@ -139,7 +139,7 @@ end
 -- FIXME: Remove this function during #661
 --- @param pos       Position of branch trunk, around which will leaves be added.
 --- @param node_name string   technical name of leaf ("<mod>:<node>").
---- @param radius    number   max possible radius of crown around branch.
+--- @param radius?   integer  max possible radius of crown around branch.
 local function add_branch_crown_in(pos, node_name, radius)
 	radius = radius or 2
 	for dx = -math.random(radius), math.random(radius) do
@@ -573,6 +573,7 @@ end
 
 -- Trees Big
 
+--- @param pos MapPosition position to place the tree.
 function lottmapgen_mallorntree(pos)
 	local height = 25 + math.random(5)
 		if height < 10 then
@@ -680,6 +681,7 @@ function lottmapgen_beechtree(pos)
 	end
 end
 
+--- @param pos MapPosition
 function lottmapgen_mirktree(pos)
 	local height = 5 + math.random(1)
 		if height < 1 then
