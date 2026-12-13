@@ -1,11 +1,11 @@
 
 --- @class lord_races.Collection
 local Collection = {
-	--- @type lord_races.Race[string]
+	--- @type table<string, lord_races.Race>
 	all          = {},
-	--- @type lord_races.Race[string]
+	--- @type table<string, lord_races.Race>
 	player_races = {},
-	--- @type lord_races.Race[string]
+	--- @type table<string, lord_races.Race>
 	mob_races    = {},
 }
 

@@ -22,15 +22,15 @@ local function register_api()
 		get = function(name)
 			return Collection.all[name]
 		end,
-		--- @return lord_races.Race[]
+		--- @return table<string, lord_races.Race>
 		get_all = function()
 			return Collection.all
 		end,
-		--- @return lord_races.Race[]
+		--- @return table<string, lord_races.Race>
 		get_player_races = function()
 			return Collection.player_races
 		end,
-		--- @return lord_races.Race[]
+		--- @return table<string, lord_races.Race>
 		get_mobs_races = function()
 			return Collection.mob_races
 		end,

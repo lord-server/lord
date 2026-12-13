@@ -83,8 +83,8 @@ end
 return {
 	add_existing    = add_existing,
 	register_planks = register_planks,
-	--- @return NodeDefinition[string]
+	--- @return table<string, NodeDefinition>
 	get_nodes       = function() return planks.nodes end,
-	--- @return NodeDefinition[string]
+	--- @return table<string, NodeDefinition>
 	get_lord_nodes  = function() return planks.lord_nodes end,
 }

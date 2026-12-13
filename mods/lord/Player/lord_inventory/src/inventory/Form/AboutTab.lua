@@ -14,7 +14,7 @@ local spec = forms.Spec --[[@as forms.Spec]]
 --- @field btn_text       string
 --- @field url            string
 
---- @type lord_inventory.Form.AboutTab.resource[string]
+--- @type table<string, lord_inventory.Form.AboutTab.resource>
 local resources = {
 	site    = {
 		title          = S('Website'),

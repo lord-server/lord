@@ -4,7 +4,7 @@ local MapGen = require('icicles.MapGen')
 
 
 --- Register icicle nodes and return ids of them.
---- @return integer[string]
+--- @return table<string, integer>
 local function register_nodes()
 	local icicles_ids = {}
 	for _, rock_name in pairs(config.rocks) do

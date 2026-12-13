@@ -24,10 +24,10 @@ local ID_SAPLING    = id('default:sapling')
 local ID_SNOW_BLOCK = id('default:snowblock')
 
 
---- @param ids number[]
+--- @param ids number[] list of content ids. Must be non-empty.
 --- @return number
 local function get_random_id(ids)
-	return ids[math_random(1, #ids)]
+	return ids[math_random(1, #ids)] --[[@as number]]
 end
 
 

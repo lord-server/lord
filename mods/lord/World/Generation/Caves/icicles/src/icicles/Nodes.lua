@@ -26,7 +26,7 @@ end
 
 --- @static
 --- @param rock_name string tech name of material node
---- @return integer[string]
+--- @return table<string, integer>
 function Nodes.register(rock_name)
 	local rock_definition = core.registered_nodes[rock_name]
 	assert(rock_definition and type(rock_definition) == 'table', 'undefined rock: ' .. rock_name)

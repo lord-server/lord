@@ -22,7 +22,7 @@ local MapGen = {
 	--- @type integer[]
 	data      = nil, --- @diagnostic disable-line: assign-type-mismatch
 	--- @static
-	--- @type integer[string]
+	--- @type table<string, integer>
 	id_icicle = {},
 }
 

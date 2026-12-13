@@ -28,7 +28,7 @@ end
 
 local preview = {}
 --- Previews by player name.
---- @type table<string,{skin:string,clothes:string,armor:string}>
+--- @type table<string,{skin:string,clothing:string,armor:string}>
 preview.for_player = {}
 
 --- @param player    Player
