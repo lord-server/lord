@@ -55,12 +55,13 @@ end
 --- @return boolean true if horse was fed & hp was up.
 local function feed_horse(horse, item_stack)
 	local item_name = item_stack:get_name()
+	local feed_hp   = horse.feed and horse.feed[item_name]
 
-	if not item_name or horse.object:get_hp() == horse.hp_max or not horse.feed or not horse.feed[item_name] then
+	if not item_name or horse.object:get_hp() == horse.hp_max or not feed_hp then
 		return false
 	end
 
-	local hp = horse.object:get_hp() + tonumber(horse.feed[item_name])
+	local hp = horse.object:get_hp() + tonumber(feed_hp)--[[@as number]]
 	if hp > horse.hp_max then
 		hp = horse.hp_max
 	end
@@ -412,6 +413,7 @@ function lottmobs.register_horse(name, craftitem, horse)
 		end
 
 		if puncher and puncher:is_player() then
+			--- @cast puncher Player
 			if puncher:get_player_name() == ridername then
 				if move_horse_to_inventory(self, puncher) then
 					player_api.player_attached[puncher:get_player_name()] = false

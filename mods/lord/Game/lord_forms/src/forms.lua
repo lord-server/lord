@@ -3,10 +3,12 @@ local FormsPrepend = require('forms.prepend')
 local FormsSpec    = require('forms.Spec')
 
 
+--- @class (partial) forms
 forms = {}
 
 local function register_api()
-	_G.forms = {
+	--- @class (partial) forms
+	forms = {
 		DefaultStyle = DefaultStyle,
 		Spec         = FormsSpec,
 	}

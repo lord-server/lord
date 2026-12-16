@@ -43,7 +43,7 @@ end
 
 --- @param pos       Position of branch trunk, around which will leaves be added.
 --- @param node_name string   technical name of leaf ("<mod>:<node>").
---- @param radius    number   max possible radius of crown around branch.
+--- @param radius?   integer  max possible radius of crown around branch.
 local function add_branch_crown_in(pos, node_name, radius)
 	radius = radius or 2
 	for dx = -math.random(radius), math.random(radius) do
@@ -55,8 +55,8 @@ end
 
 --- @param pos             Position of branch trunk, around which will leaves be added, if `leaf_node_name` not `nil`.
 --- @param trunk_node_name string   technical name of trunk node ("<mod>:<node>").
---- @param leaf_node_name  string   technical name of leaf node ("<mod>:<node>").
---- @param radius          number   max possible radius of crown around branch.
+--- @param leaf_node_name? string   technical name of leaf node ("<mod>:<node>").
+--- @param radius?         integer  max possible radius of crown around branch.
 local function add_branch_in(pos, trunk_node_name, leaf_node_name, radius)
 	add_trunk_node(pos, trunk_node_name)
 	if leaf_node_name then
@@ -68,10 +68,10 @@ end
 --- @param sapling_pos     Position where tree trunk starts (or where sapling was).
 --- @param add_at_dy       number   height where branch to add at.
 --- @param node_name       string   technical name of trunk node ("<mod>:<node>").
---- @param trunk_thickness number   Default: 1
---- @param length          number   Default: 1
---- @param type            number   type of branch (one of `branch_Type::<CONST>`).
---- @param leaf_node_name  string   technical name of leaf ("<mod>:<node>") or `nil`, if no leaves needed.
+--- @param trunk_thickness integer  Default: 1
+--- @param length?         number   Default: 1
+--- @param type?           number   type of branch (one of `branch_Type::<CONST>`). Default: `SHURIKEN`
+--- @param leaf_node_name? string   technical name of leaf ("<mod>:<node>") or `nil`, if no leaves needed.
 local function add_branches_at(sapling_pos, add_at_dy, node_name, trunk_thickness, length, type, leaf_node_name)
 	type    = type or branch_Type.SHURIKEN
 	length  = length or 1
@@ -108,7 +108,7 @@ end
 --- @overload fun(pos:Position,node_name:string)
 --- @param pos             Position
 --- @param node_name       string
---- @param trunk_thickness number   default:1
+--- @param trunk_thickness integer   default:1
 local function add_roots(pos, node_name, trunk_thickness)
 	add_branches_at(pos, 0, node_name, trunk_thickness or 1)
 end
@@ -137,11 +137,11 @@ local function foreach_deltas_in_radii(radii, callback)
 	end
 end
 
---- @param sapling_pos           Position where tree trunk starts (or where sapling was).
---- @param add_at_dy             number   height where crown to add at.
---- @param radii                 number   radii of crown: table with {radius_x, radius_z}.
---- @param leaf_node_name        string   technical name of leaf.
---- @param alternative_node_name string   technical name of alternative leaf or fruit.
+--- @param sapling_pos            Position  where tree trunk starts (or where sapling was).
+--- @param add_at_dy              number    height where crown to add at.
+--- @param radii                  integer[] radii of crown: table with {radius_x, radius_z}.
+--- @param leaf_node_name         string    technical name of leaf.
+--- @param alternative_node_name? string    technical name of alternative leaf or fruit.
 --- @param properties  tree.crown.Properties additional properties of crown placement. Defaults in tree.crown.Properties
 local function add_ring_crown_at(sapling_pos, add_at_dy, radii, leaf_node_name, alternative_node_name, properties)
 	foreach_deltas_in_radii(radii, function(dx, dz, avg_radius)
@@ -164,10 +164,10 @@ local function add_ring_crown_at(sapling_pos, add_at_dy, radii, leaf_node_name, 
 	end)
 end
 
---- @param sapling_pos    Position where tree trunk starts (or where sapling was).
---- @param add_at_dy      number   height where crown to add at.
---- @param radii          number   radii of crown: table with {radius_x, radius_z}.
---- @param leaf_node_name string   technical name of leaf.
+--- @param sapling_pos    Position  where tree trunk starts (or where sapling was).
+--- @param add_at_dy      number    height where crown to add at.
+--- @param radii          integer[] radii of crown: table with {radius_x, radius_z}.
+--- @param leaf_node_name string    technical name of leaf.
 --- @param properties  tree.crown.Properties additional properties of crown placement. Defaults in tree.crown.Properties
 local function add_cone_crown_at(sapling_pos, add_at_dy, radii, leaf_node_name, properties)
 	local pos = sapling_pos
@@ -197,18 +197,18 @@ local function convert_to_radii_table(radius)
 end
 
 --- @param node_name   string|string[] technical name of leaf or table with name & name of alternative leaf or fruit.
---- @return string, string             with two crown node names: leaf_node_name, alternative_node_name
+--- @return string, string?   # with two crown node names: leaf_node_name, alternative_node_name
 local function extract_crown_node_names(node_name)
-	local leaf_node_name        = type(node_name) == "table" and node_name[1] or node_name
-	local alternative_node_name = type(node_name) == "table" and node_name[2] or nil
+	local leaf_node_name        = type(node_name) == "table" and node_name[1] or node_name --[[@as string]]
+	local alternative_node_name = type(node_name) == "table" and node_name[2] or nil       --[[@as string?]]
 
 	return leaf_node_name, alternative_node_name
 end
 
 --- @class tree.crown.Properties
---- @field no_leaves_on_corners boolean Default: `false`
---- @field level_type           number  type of crown part(level) (one of `crown_level_Type::<CONST>`). Default: `RING`
---- @field cone_solid           boolean not hollow crown for `CONE` crown_level_Type. Default: `false`
+--- @field no_leaves_on_corners? boolean Default: `false`
+--- @field level_type?           number  type of crown part(level) (one of `crown_level_Type::<CONST>`). Default: `RING`
+--- @field cone_solid?           boolean not hollow crown for `CONE` crown_level_Type. Default: `false`
 
 --- @param sapling_pos Position where tree trunk starts (or where sapling was).
 --- @param add_at_dy   number   height where crown to add at.
@@ -236,8 +236,8 @@ end
 --- @class tree.Generator
 local Generator = {
 	--- @private
-	--- @type fun(pos:Position)|table<number,fun(pos:Position)>
-	grow_function = nil,
+	--- @type fun(pos:Position, generator: tree.Generator)|table<number,fun(pos:Position, generator: tree.Generator)>
+	grow_function   = nil, --- @diagnostic disable-line: assign-type-mismatch
 
 	add_trunk       = add_trunk,
 	add_roots       = add_roots,

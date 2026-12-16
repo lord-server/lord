@@ -1,8 +1,8 @@
 local S = core.get_mod_translator()
 
 
---- @param stack ItemStack
---- @param player ObjectRef
+--- @param stack  ItemStack
+--- @param player Player
 --- @return boolean
 local function has_wear(stack, player)
 	if stack:get_wear() > 0 then
@@ -180,10 +180,10 @@ core.register_node("lord_money:shop", {
 		inv:set_size("owner_gives", 2*2)
 	end,
 
-		on_rightclick = function(pos, _, clicker, _)
-			local meta = core.get_meta(pos)
-			local owner = meta:get_string("owner")
-			meta:set_string("infotext", S("Exchange Shop (owned by @1)", tostring(owner)))
+	on_rightclick = function(pos, _, clicker, _)
+		local meta = core.get_meta(pos)
+		local owner = meta:get_string("owner")
+		meta:set_string("infotext", S("Exchange Shop (owned by @1)", tostring(owner)))
 		local user_name = clicker:get_player_name()
 		shop.current_shop[user_name] = pos
 		local has_access, is_admin = shop.player_has_access(clicker, pos)

@@ -4,9 +4,11 @@ local Collection = require('lord_races.Collection')
 local config     = require('lord_races.config')
 
 
+--- @class (partial) lord_races
 lord_races = {} -- luacheck: ignore unused global variable lord_races
 
 local function register_api()
+	--- @class (partial) lord_races
 	_G.lord_races = {
 		--- @type lord_races.Name
 		Name = Name,

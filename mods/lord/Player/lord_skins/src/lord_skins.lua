@@ -9,7 +9,7 @@ local DEFAULT = {
 lord_skins   = {} -- luacheck: ignore unused global variable lord_skins
 
 local function register_api()
-	_G.lord_skins = {
+	lord_skins = {
 		--- @param race    string one of lord_races.Name.<CONST>, from `lord_races.get_player_races()` scope.
 		--- @param gender  string one of `"male"` | `"female"`.
 		--- @param skin_no number skin number.
