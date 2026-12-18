@@ -8,7 +8,7 @@ core.register_tool("lottblocks:lockpick", {
 	max_stack       = 1,
 })
 
-core.register_craft({
+core.register_mirrored_crafts({
 	output = "lottblocks:lockpick",
 	recipe = {
 		{ "", "default:steel_ingot", "" },
