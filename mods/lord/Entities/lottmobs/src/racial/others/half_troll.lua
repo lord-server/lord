@@ -7,7 +7,7 @@ legacy_mobs:register_mob("lottmobs:half_troll", {
 	hp_max = 30,
 	collisionbox = {-0.3,-1.0,-0.3, 0.3,0.8,0.3},
 	visual = "mesh",
-	mesh = "human_model.x",
+	mesh = "lottarmor_character_old.b3d",
 	textures = {
 		{"lottmobs_half_troll.png"},
 	},

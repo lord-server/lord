@@ -7,9 +7,9 @@ legacy_mobs:register_mob("lottmobs:dead_men", {
 	hp_max = 15,
 	collisionbox = {-0.3,-1.15,-0.3, 0.3,0.8,0.3}, -- немного над землёй для эффекта левитирования (y1 == -1.15)
 	visual = "mesh",
-	mesh = "human_model.x",
+	mesh = "lottarmor_character_old.b3d",
 	textures = {
-		{"lottmobs_dead_men.png^[opacity:100"},
+		{"lottmobs_dead_men.png^[opacity:100", "lottarmor_trans.png", "lottarmor_trans.png", "lottarmor_trans.png"},
 	},
 	use_texture_alpha = true,
 	makes_footstep_sound = false,

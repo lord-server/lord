@@ -13,11 +13,15 @@ local function register_racial()
 		spawners.register("lottmobs:" .. race, {
 			dummy = {
 				initial_properties = {
-					visual_size = { x = 0.7, y = 0.7 },
+					visual_size = { x = 0.5, y = 0.5 },
 					mesh        = 'lottarmor_character_old.b3d',
-					textures    = { "lottmobs_" .. race .. ".png" },
+					textures    = { "lottmobs_" .. race .. ".png",
+									"lottarmor_trans.png",
+									"lottarmor_trans.png",
+									"lottarmor_trans.png"
+								},
 				},
-				offset      =  0.2,
+				offset      =  0.0,
 			},
 			night_only = "disabled",
 		})

@@ -5,16 +5,16 @@ local orc_armor = "lottarmor_chestplate_steel.png^" ..
 	"lottarmor_leggings_steel.png^" ..
 	"lottarmor_helmet_steel.png^" ..
 	"lottarmor_boots_steel.png^" ..
-	"lottarmor_shield_steel.png^" ..
+	-- "lottarmor_shield_steel.png^" ..
 	"[colorize:#00000055"
 
 legacy_mobs:register_mob("lottmobs:orc", {
 	type = "monster",
 	hp_min = 15,
 	hp_max = 35,
-	collisionbox = {-0.3,-1.0,-0.3, 0.3,0.8,0.3},
+	collisionbox = {-0.3,0.0,-0.3, 0.3,2.0,0.3},
 	visual = "mesh",
-	mesh = "lottarmor_character_old.b3d",
+	mesh = "lottarmor_character.b3d",
 	textures = {
 		{"lottmobs_orc.png", "lottarmor_trans.png", "lottarmor_trans.png", "lottarmor_trans.png"},
 		{"lottmobs_orc.png", orc_armor, "tools_sword_urukhai.png", "lottarmor_trans.png"},
@@ -81,9 +81,9 @@ legacy_mobs:register_mob("lottmobs:orc_crossbowman", {
 	type = "monster",
 	hp_min = 15,
 	hp_max = 35,
-	collisionbox = {-0.3,-1.0,-0.3, 0.3,0.8,0.3},
+	collisionbox = {-0.3,0.0,-0.3, 0.3,2.0,0.3},
 	visual = "mesh",
-	mesh = "lottarmor_character_old.b3d",
+	mesh = "lottarmor_character.b3d",
 	textures = {
 		{"lottmobs_orc.png", "lottarmor_trans.png", "lord_archery_steel_crossbow.png", "lottarmor_trans.png"},
 		{"lottmobs_orc.png", orc_armor, "lord_archery_steel_crossbow.png", "lottarmor_trans.png"},
@@ -156,9 +156,9 @@ legacy_mobs:register_mob("lottmobs:orc_archer", {
 	type = "monster",
 	hp_min = 15,
 	hp_max = 35,
-	collisionbox = {-0.3,-1.0,-0.3, 0.3,0.8,0.3},
+	collisionbox = {-0.3,0.0,-0.3, 0.3,2.0,0.3},
 	visual = "mesh",
-	mesh = "lottarmor_character_old.b3d",
+	mesh = "lottarmor_character.b3d",
 	textures = {
 		{"lottmobs_orc.png", "lottarmor_trans.png", "lord_archery_apple_wood_bow.png", "lottarmor_trans.png"},
 		{"lottmobs_orc.png", orc_armor, "lord_archery_apple_wood_bow.png", "lottarmor_trans.png"},
@@ -231,9 +231,9 @@ legacy_mobs:register_mob("lottmobs:raiding_orc", {
 	type = "monster",
 	hp_min = 15,
 	hp_max = 35,
-	collisionbox = {-0.3,-1.0,-0.3, 0.3,0.8,0.3},
+	collisionbox = {-0.3,0.0,-0.3, 0.3,2.0,0.3},
 	visual = "mesh",
-	mesh = "lottarmor_character_old.b3d",
+	mesh = "lottarmor_character.b3d",
 	textures = {
 		{"lottmobs_orc.png",   orc_armor, "tools_sword_urukhai.png", "lottarmor_trans.png"},
 		{"lottmobs_orc_1.png", orc_armor, "tools_sword_urukhai.png", "lottarmor_trans.png"},
@@ -295,7 +295,7 @@ legacy_mobs:register_mob("lottmobs:uruk_hai", {
 	type = "monster",
 	hp_min = 25,
 	hp_max = 40,
-	collisionbox = {-0.3,-1.0,-0.3, 0.3,0.8,0.3},
+	collisionbox = {-0.3,0.0,-0.3, 0.3,2.0,0.3},
 	visual = "mesh",
 	mesh = "human_model.x",
 	textures = {
@@ -366,9 +366,9 @@ legacy_mobs:register_mob(":lord_mobs:uruk_hai_captain", {
 	collisionbox = {-0.33,-1.1,-0.33, 0.33,0.88,0.33},
 	visual = "mesh",
 	visual_size = { x = 1.2, y = 1.1, z = 1.2 },
-	mesh = "human_model.x",
+	mesh = "lottarmor_character_old.b3d",
 	textures = {
-		{"lottmobs_uruk_hai.png"},
+		{"lottmobs_uruk_hai.png", "lottmobs_uruk_hai.png", "lottarmor_trans.png", "lottarmor_trans.png"},
 	},
 	makes_footstep_sound = true,
 	view_range = 20,
