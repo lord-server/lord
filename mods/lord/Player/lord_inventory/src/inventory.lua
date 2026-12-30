@@ -4,14 +4,20 @@ local PlayerForm = require('inventory.Form')
 --- This collection of forms passed into `inventory.Form` & replaces standard `opened_for` var of `Personal` mixin.
 --- @see inventory.Form:on_register()
 ---
---- @type inventory.Form[]|table<string,inventory.Form>
+--- @type table<string,inventory.Form>
 local player_forms = {}
 
 
+--- @class (partial) inventory
 inventory = {} -- luacheck: ignore unused global variable inventory
 
 local function register_api()
+	--- @class (partial) inventory
 	_G.inventory = {
+		--- @static
+		register_tab = PlayerForm.register_tab,
+
+		--- @static
 		--- @param player Player
 		--- @return inventory.Form
 		for_player = function(player)
@@ -28,7 +34,7 @@ end
 
 local preview = {}
 --- Previews by player name.
---- @type table<string,{skin:string,clothing:string,armor:string}>
+--- @type table<string,{skin?:string,clothing?:string,armor?:string}>
 preview.for_player = {}
 
 --- @param player    Player

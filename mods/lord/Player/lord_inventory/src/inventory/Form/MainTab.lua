@@ -56,7 +56,7 @@ local formspec_template = ''
 local MainTab = {
 	title = S('Main'),
 	--- @type inventory.Form parent form
-	form  = nil,
+	form  = nil,  --- @diagnostic disable-line: assign-type-mismatch
 	--- @type string
 	template = formspec_template,
 	--- @type string

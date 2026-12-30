@@ -5,21 +5,13 @@ local AboutTab = require('inventory.Form.AboutTab')
 local logger = core.get_mod_logger()
 
 
---- @class inventory.Form: base_classes.Form.Mixin.WithTabs
+--- @class inventory.Form: base_classes.Form.Mixin.WithTabs, base_classes.Form.Mixin.Personal, base_classes.Form.Base
 local Form = base_classes.Form:personal():with_tabs():extended({
 	--- @const
 	--- @type string
 	NAME = "",
 	--- @type string
 	player_name = '',
-	--- @type table<string,number>
-	tab = {
-		MAIN  = 1,
-		BAGS  = 2,
-		ABOUT = 3,
-	},
-	--- @type number
-	current_tab = 1,
 	--- Replaces by player forms collection in Form.on_register callback
 	--- @see inventory.Form:on_register() @ below.
 	---
@@ -35,6 +27,11 @@ local Form = base_classes.Form:personal():with_tabs():extended({
 	--- @type string
 	player_lang = 'en',
 })
+
+Form.register_tab('MAIN',  MainTab)
+Form.register_tab('BAGS',  BagsTab)
+Form.register_tab('ABOUT', AboutTab)
+
 
 function Form:get_spec_head()
 	return 'size[8,8.5]'
@@ -53,18 +50,14 @@ function Form:instantiate(player)
 		)
 	end
 
-	self
-		:add_tab(MainTab:new(self))
-		:add_tab(BagsTab:new(self))
-		:add_tab(AboutTab:new(self))
-		:refresh()
+	self:refresh()
 end
 
 --- @param preview string
 --- @return inventory.Form
 function Form:set_main_preview(preview)
-	--- @type inventory.Form.MainTab
 	local main_tab = self.tabs[self.tab.MAIN]
+	--- @cast main_tab inventory.Form.MainTab # MAIN is registered with MainTab above.
 	main_tab:set_preview(preview)
 
 	return self
@@ -72,8 +65,10 @@ end
 
 --- @return inventory.Form
 function Form:refresh()
-	core.get_player_by_name(self.player_name)
-		:set_inventory_formspec(self:get_spec())
+	local player = core.get_player_by_name(self.player_name)
+	if player then
+		player:set_inventory_formspec(self:get_spec())
+	end
 
 	return self
 end

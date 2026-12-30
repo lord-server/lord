@@ -6,7 +6,7 @@ local BagsTab = {
 	--- @type string
 	title = S('Bags'),
 	--- @type inventory.Form parent form
-	form  = nil,
+	form  = nil,     --- @diagnostic disable-line: assign-type-mismatch
 	--- @type number currently opened bag or 0 if bags selection is opened
 	current_bag = 0,
 }

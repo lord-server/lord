@@ -32,7 +32,10 @@
         "mithril",
         "battleaxes",
         "warhammers",
-        "warhammer"
+        "warhammer",
+        "luacheck",
+        "tabheader",
+        "armor"
     ],
     "files.associations": {
         "minetest.conf.*": "properties"
