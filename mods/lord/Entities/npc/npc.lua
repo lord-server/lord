@@ -315,7 +315,7 @@ local function register_entity(name, definition)
 			physical = true,
 			collisionbox = {-0.3,-1.0,-0.3, 0.3,0.8,0.3},
 			visual = 'mesh',
-			mesh = 'human_model.x',
+			mesh = 'lottarmor_character_old.b3d',
 		},
 
 		on_rightclick = interact_infomob,

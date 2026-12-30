@@ -81,7 +81,7 @@ legacy_mobs:register_mob("lottmobs:witch_king", {
 	hp_max = 350,
 	collisionbox = {-0.3,-1.0,-0.3, 0.3,0.8,0.3},
 	visual = "mesh",
-	mesh = "human_model.x",
+	mesh = "lottarmor_character_old.b3d",
 	-- TODO: Workaround of LG-2023: не возможно переопределить текстуру после регистрации мобов
 	textures = is_halloween_season()
 		and { {"halloween_witch_king.png"} }
